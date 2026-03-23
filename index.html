@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0A0B">
+<title>The Strategic Mind — BTM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0A0B;--card:rgba(255,255,255,0.015);--card-hover:rgba(255,255,255,0.03);
+  --text:#fff;--text-dim:rgba(255,255,255,0.55);--text-faint:rgba(255,255,255,0.35);
+  --border:rgba(255,255,255,0.06);--cyan:#00FFCE;--indigo:#818CF8;
+  --amber:#FBBF24;--rose:#F43F5E;--purple:#A855F7;--sky:#38BDF8;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Sora',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.12);border-radius:3px}
+textarea::placeholder{color:rgba(255,255,255,0.22)}
+textarea:focus{outline:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;transition:all 0.3s ease}
+
+.bg-glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 12% 0%,rgba(0,255,206,0.025) 0%,transparent 55%),
+  radial-gradient(ellipse at 88% 100%,rgba(56,189,248,0.02) 0%,transparent 55%)}
+
+.container{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:36px 20px 80px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fade-up{animation:fadeUp 0.45s ease both}
+.fade-in{animation:fadeIn 0.4s ease both}
+
+.header-label{font-size:10px;font-weight:800;color:var(--cyan);text-transform:uppercase;letter-spacing:0.22em;margin-bottom:10px}
+h1{font-size:clamp(26px,5vw,40px);font-weight:800;letter-spacing:-0.04em;line-height:1.15;margin-bottom:10px;
+  background:linear-gradient(135deg,#fff,rgba(255,255,255,0.65));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.subtitle{font-size:14px;color:var(--text-faint);line-height:1.7;max-width:540px}
+
+.tabs{display:flex;gap:6px;margin-bottom:30px;flex-wrap:wrap}
+.tab{padding:9px 18px;border-radius:9px;border:1px solid var(--border);color:rgba(255,255,255,0.4);font-size:12px;font-weight:700;transition:all 0.3s}
+.tab.active{border-color:var(--cyan);background:rgba(0,255,206,0.08);color:var(--cyan)}
+
+.domain-tabs{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap}
+.dtab{padding:7px 14px;border-radius:7px;border:1px solid var(--border);color:rgba(255,255,255,0.35);font-size:11px;font-weight:700;white-space:nowrap}
+.dtab.active{background:rgba(255,255,255,0.06)}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 22px;cursor:pointer;transition:all 0.35s ease;margin-bottom:10px}
+.card.open{padding:26px}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.card-left{display:flex;align-items:center;gap:12px;flex:1}
+.card-icon{font-size:26px}
+.card-name{font-size:16px;font-weight:700;color:#fff;letter-spacing:-0.02em}
+.card-origin{font-size:11px;margin-top:2px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase}
+.card-tag{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700;white-space:nowrap}
+.card-core{font-size:13.5px;color:var(--text-dim);margin-top:12px;line-height:1.7;font-style:italic;font-family:'Crimson Pro',serif;font-size:15px}
+.card-expand{animation:fadeIn 0.3s ease}
+.card-app{margin-top:18px;padding:18px 20px;background:rgba(0,0,0,0.3);border-radius:10px;border-left:3px solid}
+.card-app-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:8px}
+.card-app-text{font-size:13.5px;color:rgba(255,255,255,0.7);line-height:1.8}
+.card-q{margin-top:14px;padding:16px 20px;border-radius:10px;border:1px dashed}
+.card-q-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:6px}
+.card-q-text{font-size:15px;color:#fff;line-height:1.7;font-weight:600}
+
+.daily-card{border-radius:18px;padding:clamp(24px,4vw,36px)}
+.daily-date{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.18em;margin-bottom:20px}
+.daily-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.daily-icon{font-size:38px}
+.daily-name{font-size:clamp(20px,3vw,26px);font-weight:800;color:#fff;letter-spacing:-0.03em}
+.daily-origin{font-size:12px;margin-top:3px;font-weight:600}
+.daily-core{font-size:15px;color:rgba(255,255,255,0.7);line-height:1.8;font-style:italic;margin-bottom:22px;font-family:'Crimson Pro',serif;font-size:17px}
+.daily-app{padding:20px 22px;background:rgba(0,0,0,0.3);border-radius:12px;border-left:3px solid;margin-bottom:18px}
+.daily-q{padding:20px 22px;border-radius:12px;border:1px dashed}
+.daily-q-text{font-size:16px;color:#fff;line-height:1.7;font-weight:700}
+
+.reflect-box{border-radius:14px;padding:22px;margin-bottom:28px}
+.reflect-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.reflect-ta{width:100%;min-height:100px;background:rgba(0,0,0,0.3);border-radius:10px;padding:16px;color:#fff;font-size:14px;font-family:inherit;line-height:1.7;resize:vertical}
+.reflect-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.reflect-save{padding:10px 24px;border-radius:8px;font-size:13px;font-weight:700}
+.past-entry{background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:10px}
+.past-head{display:flex;justify-content:space-between;margin-bottom:8px}
+.past-name{font-size:13px;font-weight:600;color:rgba(255,255,255,0.7)}
+.past-date{font-size:11px;color:rgba(255,255,255,0.3)}
+.past-text{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.7}
+
+.footer{margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.05);text-align:center}
+.footer-quote{font-size:12px;color:rgba(255,255,255,0.18);line-height:1.8;font-style:italic;font-family:'Crimson Pro',serif;font-size:14px}
+.footer-ver{font-size:10px;color:rgba(255,255,255,0.1);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="container" id="app"></div>
+
+<script>
+const P = [
+  {id:1,d:"Reading People",n:"The Mask Principle",o:"Carl Jung / Robert Greene",c:"Everyone wears a persona, a constructed mask designed to navigate the social world. The persona is never the whole person. Beneath it lies the shadow: the parts they hide, deny, or suppress.",a:"When meeting potential collaborators, sponsors, or partners, look past the persona they present. Watch what they do when they are uncomfortable, under pressure, or when they believe no one is observing. The shadow leaks through in micro-moments: a flash of contempt, a pattern of broken promises, a habit of taking credit. The mask tells you who they want to be. The pattern tells you who they are.",q:"What has this person consistently done, not said, across multiple situations? Where does their mask slip?",i:"🎭"},
+  {id:2,d:"Reading People",n:"The Projection Signal",o:"Carl Jung",c:"What people criticise most intensely in others is often what they cannot accept in themselves. Projection is the shadow's voice.",a:"When someone repeatedly accuses others of being dishonest, greedy, or manipulative, pay close attention to their own actions. Jung taught that we project onto others what we refuse to see in ourselves. The accusation is often the confession. This also applies inward: when something triggers a disproportionate reaction in you, ask what part of your own shadow is being activated.",q:"What is this person repeatedly accusing others of? And when I feel triggered, what part of myself am I refusing to look at?",i:"🪞"},
+  {id:3,d:"Reading People",n:"The Emotional Flood",o:"Robert Greene / Stoicism",c:"When someone provokes a strong emotional reaction in you, that is the moment to pause, not act. Your emotions are being used as a lever.",a:"In any heated conversation, negotiation, or moment of pressure, the person who stays calm controls the outcome. Urgency is almost always manufactured. When you feel rushed, that is the signal to slow down. Greene calls this the law of irrationality: we believe we are rational, but emotions drive most of our decisions. The strategist's first battle is always with their own reactivity.",q:"Am I about to act from emotion or from clarity? What would I decide if I waited 24 hours?",i:"🌊"},
+  {id:4,d:"Reading People",n:"The Archetype Lens",o:"Carl Jung",c:"People unconsciously inhabit archetypal roles: the Hero, the Victim, the Trickster, the Sage, the Ruler. Recognising which archetype someone is operating from tells you what they need and how they will behave.",a:"When someone approaches you from the Victim archetype, they seek rescue and validation. If you engage on those terms, you become trapped in their narrative. When someone operates from the Hero archetype, they need to feel like the protagonist. Understanding the archetype lets you respond strategically rather than reactively. BTM operates from the Sage-Mentor archetype. Staying true to that keeps the brand coherent.",q:"What role is this person unconsciously playing right now? And what role am I being pulled into?",i:"🏛"},
+  {id:5,d:"Long-term Positioning",n:"The Terrain Principle",o:"Sun Tzu",c:"The battle is won before it is fought. Choose your ground carefully. Never fight on terrain that favours your opponent.",a:"In business, terrain is your market position, your audience, your strengths. Do not compete where larger players dominate. Find the ground where your specific advantages matter most. Sun Tzu mapped five factors before any engagement: mission, external forces, marketplace, leadership, and guiding principles. Assess all five before committing.",q:"Am I competing on my strongest ground, or have I been pulled onto someone else's battlefield?",i:"⛰"},
+  {id:6,d:"Long-term Positioning",n:"The Void Strategy",o:"Miyamoto Musashi",c:"Go where the enemy is not. The greatest victories come from occupying spaces others have overlooked or abandoned.",a:"Instead of fighting for attention in crowded spaces, look for the gap. What does your audience need that nobody is providing? The void is where monopolies are built. As Musashi wrote: from one thing, know ten thousand things. Mastery in one domain reveals opportunities invisible to generalists.",q:"Where is the gap in my market that nobody is filling? What would it look like to own that space completely?",i:"🕳"},
+  {id:7,d:"Long-term Positioning",n:"The Individuation Path",o:"Carl Jung",c:"The strongest position comes from knowing yourself completely, including your shadow. Jung called this individuation: becoming fully yourself.",a:"Most brands project only their persona: the polished, aspirational surface. But audiences sense inauthenticity. The brands that endure have integrated their struggle, their imperfection, their real story. Your newsletters about doubt, comparison, and the difficulty of the creative journey are your shadow integrated into your brand. That integration is what makes BTM feel real and irreplaceable.",q:"Am I building from my full self, including my struggles? Or am I only projecting a persona?",i:"🌗"},
+  {id:8,d:"Long-term Positioning",n:"The Compounding Principle",o:"Robert Greene / Machiavelli",c:"Power is built through an accumulation of small, consistent moves, not dramatic gestures.",a:"One newsletter every Friday for two years builds more authority than a viral moment. One YouTube video per week for 18 months creates a library that works while you sleep. Machiavelli understood that fortune favours the prepared: the leader who builds infrastructure during peacetime dominates during crisis. Strategy is not about the big play.",q:"What small action, repeated consistently, would create an unassailable advantage in 12 months?",i:"📈"},
+  {id:9,d:"Timing",n:"The Rhythm Principle",o:"Miyamoto Musashi",c:"Everything has a rhythm: rising and falling. The master strategist reads the rhythm of people, markets, and situations, and acts in harmony with it.",a:"Musashi compared timing in strategy to timing in dance and music: they are in rhythm only if timing is good. There is a time to advance and a time to retreat. There is a season for launching and a season for building quietly. Forcing action against the natural rhythm wastes energy and invites failure.",q:"What is the natural rhythm of this situation? Am I moving with it or forcing against it?",i:"🥁"},
+  {id:10,d:"Timing",n:"Active Patience",o:"Sun Tzu / Machiavelli",c:"The one who can wait longest usually wins. But patience without preparation is just passivity.",a:"Do not launch until the conditions are right. But while you wait, prepare relentlessly. Machiavelli wrote that fortune is like a river: it floods unpredictably, but the wise leader builds dams and channels in advance. When the moment arrives, act with total commitment. The patience is in the waiting. The power is in the preparation.",q:"Am I waiting because the timing is genuinely wrong, or am I hiding behind patience to avoid the discomfort of action?",i:"⏳"},
+  {id:11,d:"Timing",n:"The Yielding Advantage",o:"Sun Tzu / Robert Greene",c:"Sometimes the most powerful move is to yield. Let the opponent overextend, reveal their position, exhaust their energy.",a:"Greene calls this the surrender tactic: transform weakness into power. In negotiations, the person who speaks first often loses leverage. In business, the first mover often educates the market at their expense while the second mover refines and profits. The supreme art is to subdue the enemy without fighting.",q:"Would I gain more by acting now, or by yielding and letting the situation reveal itself?",i:"🌿"},
+  {id:12,d:"Negotiation",n:"The Leverage Principle",o:"Robert Greene / Machiavelli",c:"In any negotiation, the person who needs the deal less has more power. Create options so you never negotiate from desperation.",a:"Before any significant negotiation: can I walk away? If not, you are not negotiating, you are begging. Machiavelli understood that dependence is the death of power. Always develop alternatives. Even the perception of having options shifts the dynamic in your favour.",q:"Can I walk away from this deal without it hurting me? If not, what do I need to build first?",i:"⚖"},
+  {id:13,d:"Negotiation",n:"The Generous First Move",o:"Robert Greene / Machiavelli",c:"Generosity disarms. The person who gives first creates an obligation far more powerful than any contract.",a:"Machiavelli noted that people are won over by benefits far more effectively than by force. Giving genuine value upfront creates reciprocity that money cannot buy. Your free trial converts because generosity creates trust. But calibrate: never give so much that you appear desperate.",q:"What can I give that costs me little but creates enormous goodwill?",i:"🎁"},
+  {id:14,d:"Negotiation",n:"The Frame Control",o:"Robert Greene / Machiavelli",c:"Whoever defines the terms of the conversation controls its outcome. The frame is more powerful than the argument within it.",a:"When someone frames a negotiation as 'your price is too high,' they set the frame that price is the issue. If you accept that frame, you lose. Instead, reframe: 'The question is not the price, but whether this delivers the result you need.' Machiavelli understood: everyone sees what you appear to be, few experience what you really are.",q:"Who set the terms of this conversation? Am I operating inside someone else's frame, or my own?",i:"🖼"},
+  {id:15,d:"Pattern Recognition",n:"The Second-Order Effect",o:"Sun Tzu / Stoicism",c:"Every action has consequences beyond its immediate result. The strategist thinks at least two moves ahead.",a:"Before any major decision, map the chain reaction. If you lower your price, you attract more customers but train your market to expect discounts. If you post aggressively against a competitor, you win attention but reveal your insecurity. The Stoics called this premeditatio malorum. Think it through before you act.",q:"If I do this, what happens next? And then what happens after that?",i:"🔗"},
+  {id:16,d:"Pattern Recognition",n:"The Repetition Signal",o:"Carl Jung / Robert Greene",c:"The most reliable predictor of future behaviour is past behaviour. Unconscious patterns repeat until made conscious.",a:"Track patterns in your business: which content consistently performs? Which partnerships always feel difficult? Also track your own patterns: do you always hesitate at the same point? As Jung said, until you make the unconscious conscious, it will direct your life and you will call it fate.",q:"What pattern keeps repeating? What is it trying to tell me?",i:"🔄"},
+  {id:17,d:"Pattern Recognition",n:"The Inversion Principle",o:"Stoicism / Sun Tzu",c:"Instead of asking 'how do I succeed?', ask 'what would guarantee failure?' Then avoid those things.",a:"Instead of 'how do I grow the membership?', ask 'what would definitely kill it?' Inconsistent content, broken trust, ignoring feedback, underdelivering. Now you know exactly what to protect. Sun Tzu planned to avoid defeat first. The path to success is often clearer when seen from the direction of failure.",q:"What would guarantee failure here? Am I accidentally doing any of those things?",i:"🔃"},
+  {id:18,d:"Pattern Recognition",n:"The Synchronicity Lens",o:"Carl Jung",c:"Meaningful coincidences are not random. Jung called this synchronicity: when outer events mirror inner states.",a:"When the same idea, person, or opportunity keeps showing up from different directions, pay attention. Your subconscious processes far more information than your conscious mind. It communicates through patterns, feelings, and recurring themes. When it sends a signal, listen.",q:"What keeps appearing from multiple unrelated directions? What signal am I being asked to pay attention to?",i:"✨"},
+  {id:19,d:"Self-Mastery",n:"The Dichotomy of Control",o:"Stoicism (Epictetus)",c:"Some things are within your power, and some things are not. Suffering comes from trying to control what you cannot.",a:"You cannot control the algorithm, other people's opinions, market conditions, or whether a launch goes viral. You can control the quality of your work, how you respond to setbacks, your consistency, and your integrity. Every moment of frustration is a signal that you are trying to control something outside your domain. Release it. Redirect to what is yours.",q:"What is actually within my control here? Am I spending energy on things I cannot influence?",i:"⚔"},
+  {id:20,d:"Self-Mastery",n:"Wu Wei: Effortless Action",o:"Taoism / Musashi",c:"The highest form of strategy is when action becomes effortless. Not passive, not forced, but flowing.",a:"Musashi described a state where technique dissolves into natural movement. In dance, this is the session where movement and music become one. In business, it is when decisions flow from deep alignment rather than anxious calculation. When you operate from Love (500) and above on the consciousness map, strategy becomes effortless because it flows from truth.",q:"Am I forcing this, or is it flowing? If forcing, what would it look like to let it breathe?",i:"💧"},
+  {id:21,d:"Self-Mastery",n:"The Shadow Integration",o:"Carl Jung",c:"Your greatest weakness, when integrated, becomes your greatest strength. What you deny in yourself controls you.",a:"The parts of yourself you reject do not disappear. They run your life from the unconscious. The entrepreneur who denies their fear makes reckless decisions. The creator who denies their ambition sabotages their own success. Integration is not eliminating these parts but channelling their energy consciously. Your doubts about your dance, when integrated, became the fuel for BTM's authentic voice.",q:"What part of myself am I currently rejecting? What would it look like to integrate it rather than suppress it?",i:"🌑"},
+  {id:22,d:"Self-Mastery",n:"The Information Veil",o:"Sun Tzu / Machiavelli",c:"Control what you reveal and when you reveal it. Information is power, and premature disclosure weakens your position.",a:"Sun Tzu's foundational principle: all strategy is based on managing information. Do not announce plans before they are ready. Do not reveal your full hand in negotiations. Do not share strategy with people who have not earned that trust. This is not deception. It is deliberation. Share from generosity when it serves. Withhold from wisdom when it protects.",q:"Am I sharing this because it serves my position, or because I feel a compulsive need to be transparent? Is this the right time and audience?",i:"🌫"}
+];
+
+const DOMS=["All","Reading People","Long-term Positioning","Timing","Negotiation","Pattern Recognition","Self-Mastery"];
+const DC={"Reading People":"#00FFCE","Long-term Positioning":"#818CF8","Timing":"#FBBF24","Negotiation":"#F43F5E","Pattern Recognition":"#A855F7","Self-Mastery":"#38BDF8"};
+const DI={"Reading People":"👁","Long-term Positioning":"♟","Timing":"⏱","Negotiation":"🤝","Pattern Recognition":"🔮","Self-Mastery":"⚔"};
+
+let state={mode:"daily",domain:"All",expanded:null,reflections:[]};
+
+function getDayP(){const d=new Date();return P[(d.getFullYear()*366+d.getMonth()*31+d.getDate())%P.length]}
+function dateStr(){return new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function shortDate(){return new Date().toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
+
+function render(){
+  const tp=getDayP();const c=DC[tp.d];
+  const fl=state.domain==="All"?P:P.filter(p=>p.d===state.domain);
+  let h=`
+    <div class="fade-up" style="margin-bottom:36px">
+      <div class="header-label">BTM Strategic Framework</div>
+      <h1>The Strategic Mind</h1>
+      <p class="subtitle">22 timeless principles from Sun Tzu, Musashi, Robert Greene, Machiavelli, Carl Jung, and the Stoics.</p>
+    </div>
+    <div class="tabs">
+      <button class="tab ${state.mode==='daily'?'active':''}" onclick="setMode('daily')">☀ Today's Principle</button>
+      <button class="tab ${state.mode==='browse'?'active':''}" onclick="setMode('browse')">📚 All Principles</button>
+      <button class="tab ${state.mode==='reflect'?'active':''}" onclick="setMode('reflect')">✍ Journal</button>
+    </div>`;
+
+  if(state.mode==="daily"){
+    h+=`<div class="daily-card fade-in" style="background:linear-gradient(145deg,${c}06,rgba(0,0,0,0.35));border:1px solid ${c}35;box-shadow:0 0 30px ${c}12">
+      <div class="daily-date" style="color:${c}">${dateStr()}</div>
+      <div class="daily-head"><span class="daily-icon">${tp.i}</span><div><div class="daily-name">${tp.n}</div><div class="daily-origin" style="color:${c}">${tp.o} — ${tp.d}</div></div></div>
+      <p class="daily-core">${tp.c}</p>
+      <div class="daily-app" style="border-left-color:${c}"><div class="card-app-label" style="color:${c}">Application</div><p class="card-app-text">${tp.a}</p></div>
+      <div class="daily-q" style="background:${c}0A;border-color:${c}40"><div class="card-q-label" style="color:${c}">Carry this question today</div><p class="daily-q-text">${tp.q}</p></div>
+    </div>`;
+  }
+
+  if(state.mode==="browse"){
+    h+=`<div class="domain-tabs">`;
+    DOMS.forEach(d=>{
+      const a=state.domain===d;const cl=d==="All"?"#00FFCE":DC[d];
+      const cnt=d==="All"?P.length:P.filter(p=>p.d===d).length;
+      h+=`<button class="dtab ${a?'active':''}" style="border-color:${a?cl:'var(--border)'};color:${a?cl:'rgba(255,255,255,0.35)'};${a?'background:'+cl+'12':''}" onclick="setDomain('${d}')">${d!=="All"?DI[d]+' ':''}${d} <span style="opacity:0.5;margin-left:4px">${cnt}</span></button>`;
+    });
+    h+=`</div>`;
+    fl.forEach((p,idx)=>{
+      const pc=DC[p.d];const isOpen=state.expanded===p.id;
+      h+=`<div class="card ${isOpen?'open':''}" style="background:${isOpen?pc+'08':'var(--card)'};border-color:${isOpen?pc+'60':'var(--border)'};${isOpen?'box-shadow:0 0 30px '+pc+'12':''};animation:fadeUp 0.4s ease ${idx*0.04}s both" onclick="toggleCard(${p.id})">
+        <div class="card-head"><div class="card-left"><span class="card-icon">${p.i}</span><div><div class="card-name">${p.n}</div><div class="card-origin" style="color:${pc}">${p.o}</div></div></div><div class="card-tag" style="color:${pc};background:${pc}12">${p.d}</div></div>
+        <p class="card-core">${p.c}</p>
+        ${isOpen?`<div class="card-expand"><div class="card-app" style="border-left-color:${pc}"><div class="card-app-label" style="color:${pc}">Application</div><p class="card-app-text">${p.a}</p></div><div class="card-q" style="background:${pc}08;border-color:${pc}35"><div class="card-q-label" style="color:${pc}">Strategic Question</div><p class="card-q-text">${p.q}</p></div></div>`:''}
+      </div>`;
+    });
+  }
+
+  if(state.mode==="reflect"){
+    h+=`<div class="fade-in">
+      <div style="font-size:11px;font-weight:800;color:${c};text-transform:uppercase;letter-spacing:0.15em;margin-bottom:16px">Today's Reflection</div>
+      <div class="reflect-box" style="background:${c}08;border:1px solid ${c}30">
+        <div class="reflect-head"><span style="font-size:22px">${tp.i}</span><span style="font-size:15px;font-weight:700;color:#fff">${tp.n}</span></div>
+        <p style="font-size:14px;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:16px;font-style:italic;font-family:'Crimson Pro',serif">${tp.q}</p>
+        <textarea id="reflectTA" class="reflect-ta" style="border:1px solid ${c}25" placeholder="How did this principle show up today? Where could you have applied it? What did you notice?"></textarea>
+        <div class="reflect-actions">
+          <span id="savedMsg" style="font-size:12px;color:transparent;transition:color 0.3s">Reflection saved</span>
+          <button class="reflect-save" style="background:${c};color:#0A0A0B" onclick="saveReflection()">Save</button>
+        </div>
+      </div>`;
+    if(state.reflections.length>0){
+      h+=`<div style="font-size:11px;font-weight:800;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:14px">Past Reflections (${state.reflections.length})</div>`;
+      state.reflections.forEach(r=>{
+        h+=`<div class="past-entry"><div class="past-head"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:16px">${r.i}</span><span class="past-name">${r.n}</span></div><span class="past-date">${r.dt}</span></div><p class="past-text">${r.t}</p></div>`;
+      });
+    }
+    h+=`</div>`;
+  }
+
+  h+=`<div class="footer"><p class="footer-quote">"The principle of strategy is having one thing, to know ten thousand things." — Miyamoto Musashi</p><p class="footer-ver">The Strategic Mind — BTM Framework v2.0</p></div>`;
+  
+  document.getElementById("app").innerHTML=h;
+}
+
+function setMode(m){state.mode=m;state.expanded=null;render();window.scrollTo(0,0)}
+function setDomain(d){state.domain=d;state.expanded=null;render()}
+function toggleCard(id){state.expanded=state.expanded===id?null:id;render()}
+
+function saveReflection(){
+  const ta=document.getElementById("reflectTA");
+  if(!ta||!ta.value.trim())return;
+  const tp=getDayP();
+  state.reflections.unshift({dt:shortDate(),n:tp.n,i:tp.i,t:ta.value.trim()});
+  if(state.reflections.length>30)state.reflections=state.reflections.slice(0,30);
+  render();
+  document.getElementById("savedMsg").style.color="#00FFCE";
+  setTimeout(()=>{const m=document.getElementById("savedMsg");if(m)m.style.color="transparent"},2500);
+}
+
+render();
+</script>
+</body>
+</html>
